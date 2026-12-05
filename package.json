@@ -1,0 +1,13 @@
+{
+  "name": "expense-tracker",
+  "private": true,
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "api:dev": "npm run dev -w api",
+    "web:dev": "npm run dev -w web",
+    "migrate": "npm run migrate -w api"
+  }
+}
