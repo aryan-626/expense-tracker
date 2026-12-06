@@ -3,6 +3,8 @@ import helmet from "helmet";
 import cors from "cors";
 import { env } from "./config/env.js";
 import { pool } from "./db/pool.js";
+import { transactionRoutes } from "./modules/transaction/transaction.route.js";
+import { errorHandler } from "./error.js";
 
 export function createApp(): Express {
   const app = express();
@@ -26,6 +28,15 @@ export function createApp(): Express {
       res.status(503).json({ status: "degraded", db: "disconnected" });
     }
   });
+
+  app.use('/transactions', transactionRoutes);
+
+  app.use((_req, res) => {
+    console.error('route not found');
+    res.status(404).json();
+  });
+
+  app.use(errorHandler());
 
   return app;
 }
